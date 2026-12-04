@@ -1,8 +1,17 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-04 10:06 (Taipei)",
+  "lastRefreshed": "2026-12-04 22:08 (Taipei)",
   "entries": [
+    {
+      "version": "18.35363.0",
+      "date": "2026-12-03",
+      "severity": "high",
+      "notify": true,
+      "title": "SSH 主機需升級 Claude Code 2.1.335、MCP 標頭網域限制與 Linux Org Plugin（重大變更）",
+      "summary": "General：變更 Windows on Arm 上 x64 版本的 Claude，於下次更新起移至 Arm 版；變更略過儲存對話框的下載與自動儲存，檔名中的 & 、引號與 emoji 等字元改以底線取代；變更 plugin 不再載入開頭含 byte-order mark 的連接器設定檔（如 <code>.mcp.json</code>），第三方部署組織提供的 plugin 除外，plugin 頁面會指名檔案並說明修正方式；修復按鈕、卡片或選單剛出現或移動後，短暫時間內點擊與按鍵（含 Allow 等核准按鈕）被忽略；修復 macOS 啟動聽寫時可能導致整個應用程式當機；修復訊息框需要重啟時遺失已輸入文字；修復網路磁碟機上部分檔案遺失（Windows 上 Cowork shell 指令覆寫，或下載取代檔案時連線中斷）；修復應用程式於儲存 Cowork 工作時意外停止，導致該工作自側邊欄消失；修復以 Run now 啟動的排程 Cowork 工作，部分動作遭拒絕而非詢問。Code：新增 <b>Sessions with no folder</b> 設定，開啟後手機或 claude.ai 可在不選擇資料夾下於你的電腦啟動 Remote Control session，預設關閉，第三方部署或適用 HIPAA 限制時不可用；（重大變更）變更 SSH 主機所需版本至 Claude Code 2.1.335 與新版 SSH helper，自行安裝或自架鏡像者請於電腦更新前一併加入，否則已更新電腦可能無法啟動或連回該主機的 SSH session；修復封存或刪除 session、移除 worktree 或自動清理時遺失 worktree 中的工作；修復 Discard 或於其他分支啟動 session 會刪除資料夾內另一 repository 或子模組的工作；修復 skill 同步未完成、資料夾短暫無法連線，或新 worktree 專案檔暫時無法讀取時 session 啟動失敗；修復儲存 SSH 連線時偶發清空 <code>settings.json</code> 既有連線；修復透過管線執行的測試、建置與 linter（如 <code>npm test | tail</code>）在逐字稿中誤顯示為成功；修復僅上層資料夾受信任時，含 <code>WorktreeCreate</code> hook 的新 session 以「This workspace isn't trusted」失敗而非詢問信任；修復 SSH 主機上工作於連線中斷或重連時停止。3P：新增 Linux 版組織 plugin，Claude Desktop 會安裝管理員放置於 <code>/etc/claude-desktop/org-plugins</code> 的 plugin，唯讀資料夾的組織 plugin 現也支援 macOS 與 Linux；新增登入 claude.ai gateway 且其回報額度上限者，<b>Settings &gt; Usage</b> 顯示支出上限，並新增「This month」區間與（開啟成本估算時）總計；新增 <b>Settings</b> 的鍵盤快速鍵頁面（Code 分頁開啟時可見），可變更或關閉快速鍵、將 Code 的 Enter 設為換行，macOS 以 Cmd+/、Windows／Linux 以 Ctrl+/ 開啟，預設鍵依鍵盤配置而定；（重大變更）變更 <code>managedMcpServers</code> 項目的 <code>headers</code> 與 <code>headersHelper</code> 僅送往其 <code>url</code> 的 scheme、host 與 port，若登入位址在他處需要這些標頭，請於電腦更新前改在相同 scheme/host/port 提供，或於 gateway 端豁免；變更 skill 掃描於模型清單含 Claude Opus 5.5 或 Claude Sonnet 5.5 時，接受近 1MB 文字（單檔或多檔合計），除非該模型項目將 <code>supports1m</code> 設為 <code>false</code>，以其他名稱呈現的模型需設定 <code>behavesAs</code>；變更 Settings 版面比照 claude.ai 重新分組並更名部分項目（如 System 改為 Desktop app），瀏覽 plugin 請改由 <b>Customize &gt; Plugins &gt; Discover</b> 開啟，不再使用 Directory 對話框；變更 Chat 與 Cowork 訊息框，開啟中的聊天或工作，模型選擇器移至訊息框下方一列，Cowork 工作的資料夾與權限選擇器也在同一列；變更 Cowork 多數核准卡片的鍵盤快速鍵：Ctrl+Enter（macOS 為 Cmd+Enter）允許一次、Esc 拒絕，Enter 本身與數字鍵不再作為快速鍵；變更開啟 <code>builtinBrowserEnabled</code> 時，你在場的工作中造訪已加入 Settings 允許名單的私人網站不再逐步詢問，如需保留詢問請將 <code>mcpPersistentAlwaysAllowEnabled</code> 設為 <code>false</code>（同時結束 Chat 與 Cowork 已儲存的核准）；變更連接器於重新命名工具後，下一則訊息通常即可採用新名稱；變更 SSH 主機 <code>processWrapper</code> 啟動器的版本檢查，只要能完整傳遞環境變數與引數，現可啟動 30 個修補版本內的較新 Claude Code；修復 <code>managedMcpServers</code> 的 <code>toolPolicy</code> 列出大量工具時，Claude Desktop 反覆凍結；修復登入權杖更新後，<code>otlpAuthMode</code> 為 <code>inference-credential</code> 時本機 session 重啟或遙測以過期權杖送往你的 collector；修復內建 Microsoft 365 連接器於部分 GCC High 組織搜尋 Teams 訊息時回報「Unexpected resource type」失敗；修復 Git repository 中的 plugin marketplace，於部分版本（如 2.56.0）Git for Windows 下載或更新失敗；修復自 Claude.ai 匯入且 Chat 開啟、Cowork 關閉時，對話以唯讀 Cowork 工作開啟，現無人接續或封存者會改開啟為一般聊天；修復 workspace 意外停止後，Cowork 工作或聊天中的 shell 指令持續失敗，現自下一則訊息起恢復正常；修復組織連接器僅遭關閉或登出時，Claude 誤報「尚未設定連接器」，現通常會指名連接器並導向「+」選單的 Connectors。",
+      "categories": ["SSH", "MCP/Permissions", "Plugins"]
+    },
     {
       "version": "18.19841.1",
       "date": "2026-12-01",
