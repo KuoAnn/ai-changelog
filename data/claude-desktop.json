@@ -1,8 +1,17 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-04 22:08 (Taipei)",
+  "lastRefreshed": "2026-12-05 10:08 (Taipei)",
   "entries": [
+    {
+      "version": "18.35363.2",
+      "date": "2026-12-04",
+      "severity": "low",
+      "notify": false,
+      "title": "18.35363.2 維護版本（沿用 18.35363.0 發行說明，無新增變更）",
+      "summary": "官方發行說明頁面將本版與 18.35363.0 合併為同一段說明，內容與前版完全相同，未提供本版獨有的使用者可見變更；完整內容請見 18.35363.0 條目，其中含 Bundled Claude Code 2.1.335 與 SSH helper 版本需求。",
+      "categories": ["Maintenance"]
+    },
     {
       "version": "18.35363.0",
       "date": "2026-12-03",
