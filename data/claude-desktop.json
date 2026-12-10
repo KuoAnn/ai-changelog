@@ -1,8 +1,21 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-09 22:07 (Taipei)",
+  "lastRefreshed": "2026-12-10 10:08 (Taipei)",
   "entries": [
+    {
+      "version": "18.57950.2",
+      "date": "2026-12-09",
+      "severity": "high",
+      "notify": true,
+      "title": "SSH 主機需升級 Claude Code 2.1.341、Accept Edits 下 mv 需詢問與 Sandbox 認證保留設定",
+      "summary": "Code：變更 SSH 主機所需版本至 Claude Code 2.1.341（SSH helper 不變），自行安裝或自架鏡像者請於電腦更新前一併升級，否則 SSH 主機 session 可能無法啟動；變更 Accept edits 模式下執行 <code>mv</code> 前現會先詢問，除非有如 <code>Bash(mv *)</code> 的允許規則核准；變更 Windows 上 Bash 指令維持雙反斜線原樣，請檢查已儲存指令與 skill 是否因此重複跳脫。3P：變更 Code 分頁中的 sandboxed 指令，在 Claude Code 自身設定開啟 sandbox 時，這些指令無法再讀取已儲存的 SSH 與雲端登入資訊；如需保留存取權限，請於 Claude Code 受管設定中將 <code>sandbox.credentials.preset</code> 設為 <code>\"none\"</code> 並將 <code>parentSettingsBehavior</code> 設為 <code>\"merge\"</code>。",
+      "categories": [
+        "SSH",
+        "Permissions/Security",
+        "Windows"
+      ]
+    },
     {
       "version": "18.57950.1",
       "date": "2026-12-08",
@@ -10,7 +23,13 @@
       "notify": true,
       "title": "SSH 主機需升級 Claude Code 2.1.337、Auto Mode 內建檢查結束與 Tool Search 預設開啟（重大變更）",
       "summary": "General：新增應用程式於閒置裝置自動安裝逾期更新前一分鐘的通知；修復 Cowork 中讀取 App 的 SQLite 資料庫導致該 App 當機或遺失已儲存資料；修復 Claude 將附加檔案複製回已連結資料夾時清空該檔案；修復 Claude 讀取或儲存你資料夾中的檔案後，偶爾覆寫你稍後所做的編輯；修復 Windows 版 Claude Setup 以免系統管理員權限版本取代既有安裝時，刪除 Cowork 工作與設定；修復按鈕、選單、對話框或核准卡片剛出現、移動或變更後更多點擊與按鍵被忽略的情形；修復聊天或 Cowork 工作載入中、或檔案仍在附加時，輸入的文字或訊息遺失、Send 被忽略；修復 workspace 磁碟空間用盡後 Cowork 指令永久失敗，現可於 Help &gt; Troubleshooting &gt; Free Up Cowork Disk Space 一併刪除舊 session 的工作檔案以釋放空間；修復 Windows 版 Claude 剛關閉後立即重新開啟會顯示未登入的情形。Code：變更組織關閉本機 MCP 伺服器時，Code session 中多數 plugin 的本機伺服器不再啟動，並由 session 告知，更新前請檢查透過該伺服器檢查動作的 hook；變更 SSH 主機所需版本至 Claude Code 2.1.337 與開頭為 b64ef881a84f 的 SSH helper，自行安裝或自架鏡像者請於電腦更新前一併加入，否則已更新電腦可能無法啟動或連回該主機的 SSH session；變更切換分支時 Discard 改為將新檔案移至垃圾桶而非直接刪除；修復長權限請求於捲動至結尾前 Allow 無反應；修復封存或刪除 worktree session 會刪除其中另一個 repository，以及自動清理未使用 worktree 會刪除新檔案；修復 macOS 與 Linux 上刪除 session、Discard、Stash 與 Commit as WIP 會刪除掛載於 session 或專案資料夾內的磁碟、儲存桶或伺服器資料夾的檔案；修復 Claude Code 更新刪除應用程式 <code>claude-code</code> 資料夾中其他資料夾（含保存於此的對話）。3P：新增 <code>autoUpdaterIdleRestartHours</code>，可設定閒置裝置上前景視窗可延後已下載更新的小時數，重啟前一分鐘會顯示通知，未設定時延後至強制安裝為止；新增 <code>liveArtifactsEnabled</code>，設為 <code>false</code> 可關閉可互動的 live artifact（既有頁面僅顯示為已儲存圖片），未設定時預設開啟；新增 <code>usageTags</code>（beta），讓使用者為 Cowork 專案填寫如 client 等標籤，遙測收集端會隨用量一併收到各專案標籤以利估算成本；新增 <code>projectCoordinatorEnabled</code>（預設關閉），開啟後 Cowork 專案會有一個主聊天，使用者提出需求、Claude 會同時啟動多個 thread 並回報，關閉時 18.57950.0 建立的主聊天仍可讀取但不再接受新訊息；新增 Code Mode（實驗性）至本機 Code session 以及 Bedrock、Vertex AI 或 Foundry 上的 Linux／Mac SSH 主機，需於 <code>settings.json</code> 開啟，由裝置設定檔或伺服器設定的安裝不會取得此功能，其餘情境可於 <code>disabledBuiltinTools</code> 加入 <code>REPL</code> 關閉；新增 Linux SSH 主機支援 <code>WorktreeCreate</code> hook，開啟 Worktree 後新 session 會於 hook 指定資料夾工作，Bedrock、Vertex AI、Foundry 與多數未使用 Admin Console 的 gateway 預設開啟，請檢查主機 hook，可於 <code>disabledBuiltinTools</code> 加入 <code>EnterWorktree</code> 關閉；（重大變更）變更 Code 中 Auto Mode：Anthropic 已結束其內建檢查，若 <code>inferenceGatewayAutoModeServerChecks</code> 為 <code>false</code> 或供應商檢查無法通過你的 gateway，Code 會請使用者核准風險動作或直接拒絕，請先放行該檢查再移除 <code>false</code>；變更多數 gateway 預設開啟 tool search，Claude 僅於需要時才載入連接器工具，若你的 gateway 以非 400／422 的錯誤拒絕此新 beta 值則請求會失敗，可將 <code>toolSearchEnabled</code> 設為 <code>false</code> 保留關閉；變更 <code>claudeAiImport.enabled</code> 開啟且裝置上找得到先前 session 時預設顯示匯入提示，可將 <code>claudeAiImport.bannerBehavior</code> 設為 <code>off</code> 關閉；變更 <code>managedMcpServers</code> 的 <code>toolPolicy</code>：Chat 與 Cowork 中，以確切名稱設為 <code>allow</code> 的工具不再因萬用字元（如 <code>\"*\"</code>）設為 <code>ask</code> 而每次詢問，Code 中 Claude Code 既有核准機制不受影響；變更內建 Microsoft 365 連接器的 <code>toolPolicy</code>：裝置管理或 Admin Console 設定的 <code>allow</code> 若指名會寄信、變更行事曆或於 Teams 發文的工具即生效，使用者電腦上的 Chat 與 Cowork 即使先前設定也不再詢問，如需保留核准請改用 <code>ask</code>；變更 <code>allowedPluginMarketplaces</code>：具憑證且自動安裝的私人 repository marketplace 不再需要 commit SHA，改跟隨最新版本，已標記自動的項目將於更新後開始安裝；變更 <code>allowedPluginMarketplaces</code> 中的自動 marketplace，也會安裝其列出、來自 github.com、gitlab.com、bitbucket.org 或該 marketplace 自身主機上其他 repository 的 plugin，釘選版本與 <code>url</code> marketplace 僅涵蓋 <code>sha</code> 含完整 commit SHA 的 plugin；變更內建 Microsoft 365 連接器 Setup 視窗的防火牆允許清單，新增 <code>*.svc.ms</code> 與你雲端的 SharePoint 網域（檔案內容來源），請重新匯出清單並將新項目加入防火牆或 proxy；變更排程 Cowork 工作中逾兩小時未回應的權限請求將視為拒絕，Claude 會在略過該步驟與後續需核准步驟的情況下完成工作（原為持續等待回覆）；變更使用 Claude API 金鑰或 Console 登入時的預設模型，改為比照終端機版 Claude Code 而非最新模型，使用者自選模型與管理員模型清單不受影響；變更 Customize 整併為單一 Plugins 頁面，統一列出 plugin、連接器與 skill；（即將棄用）標記 <code>coworkTabEnabled</code>、<code>chatTabEnabled</code> 與 <code>chatAdvancedFileAnalysisEnabled</code> 為棄用，應用程式將於 2026 年 12 月 17 日中午（太平洋時間）起不再讀取，若目前設定同時關閉 Chat 與 Cowork，屆時兩者將一併開啟（移除設定時亦同），<code>desktopHome</code> 設為 <code>off</code> 者除外；修復匯出的 Group Policy 範本將 session 保留期間預設為 1 天，管理員啟用政策卻未調整天數時會刪除使用者閒置 session，已自行設定過天數者不受影響但請檢查；修復 PowerShell 寫入已儲存設定檔時，Windows 版應用程式開啟 claude.ai 而非你的供應商頁面；修復應用程式無法下載 workspace 的 Claude Code 副本時 Cowork workspace 無法啟動（shell 指令與檔案預覽仍可用，plugin 指令需下載成功後才恢復）；修復 <code>allowedWorkspaceFolders</code> 涵蓋整個家目錄時專案中的聊天無法儲存至記憶，現可正常儲存，除非 Claude Code 的 <code>allowManagedPermissionRulesOnly</code> 已開啟；修復組織 GitHub app 核發的權杖到期時，內建 GitHub 連接器每八小時要求重新登入，已登入者於更新後僅需再登入一次；修復手動重新命名、複製或新增的 skill 資料夾於下次同步時被刪除，現改移至垃圾桶。",
-      "categories": ["Permissions/Security", "MCP/Permissions", "Plugins", "Cowork", "SSH"]
+      "categories": [
+        "Permissions/Security",
+        "MCP/Permissions",
+        "Plugins",
+        "Cowork",
+        "SSH"
+      ]
     },
     {
       "version": "18.35363.2",
