@@ -1,8 +1,22 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-11 10:06 (Taipei)",
+  "lastRefreshed": "2026-12-11 22:10 (Taipei)",
   "entries": [
+    {
+      "version": "19.9903.0",
+      "date": "2026-12-10",
+      "severity": "critical",
+      "notify": true,
+      "title": "Archiving 刪除 Worktree 未追蹤檔案範圍擴大、3P 新增 AWS／GCP Anthropic 代管推論與多項 Connector 權限鎖定",
+      "summary": "General：變更 Cowork 改為以 HTTPS 取得 Ubuntu 套件更新（需放行 <code>archive.ubuntu.com</code>／<code>security.ubuntu.com</code>，Arm 另需 <code>ports.ubuntu.com</code>）；復原訊息等待 Claude 回覆時的 Edit 按鈕；修復「Wait for Claude」在 Cowork 工作等待你回答時無法關閉視窗；修復 Windows 記憶體耗盡、macOS 延遲套用文字取代時當機；修復持有大量工作的電腦上 Cowork 工作無法啟動或恢復；修復手動編輯 <code>claude_desktop_config.json</code> 的 MCP 伺服器因逗號缺漏或多餘而於下次儲存時被刪除。Code：新增 Undo clear／Redo clear，可找回 <code>/clear</code> 前（含重啟後）的訊息；變更 macOS 上 Claude Code 改為套用 <code>com.anthropic.claudecode</code> 設定檔中 <code>Settings</code> 底下的設定，其中 <code>cleanupPeriodDays</code> 會永久刪除較舊對話，電腦更新前請先移除；<b>修復（亦屬資料保護變更）：</b>Auto-archive 在 pull request 合併後刪除 session worktree 中已儲存的檔案，以及 SSH／WSL session 封存後立即取消封存時遺失 worktree 中被忽略的檔案；修復組織限制可執行應用程式的 Mac 上 Code session 與 worktree 失敗；修復排程工作在你選擇永久允許 Chrome 網站後，每次執行仍再次詢問。3P：新增 AWS 上的 Claude Platform 推論供應商（<code>inferenceProvider: anthropicAws</code>）與 Google Cloud 上 Anthropic 代管的 Claude Models（<code>anthropicGoogleCloud</code>）；新增 <code>coworkVmDiskSizeGB</code> 可設定 Cowork 工作磁碟大小（10–100 GB）；新增 <code>mcpWriteToolsAlwaysAllowEnabled</code>，設為 <code>false</code> 可阻止對非唯讀 connector 工具於 Code 外選擇「永遠允許」；新增 <code>artifactsClaudeEnabled</code>／<code>artifactsConnectorsEnabled</code>，可分別關閉 live artifacts 詢問 Claude 與呼叫使用者 connector；新增實驗性 Code Mode，於 <code>coworkEgressAllowedHosts</code> 為 <code>*</code> 且未限制資料夾或內建工具時可開啟；內建 Microsoft 365 connector 新增 SharePoint 清單、OneNote 與聯絡人搜尋（受 <code>scope</code> 限制）。<b>變更（重大）：</b><code>disabledBuiltinTools</code> 中 <code>WebSearch</code>／<code>WebFetch</code> 項目現可只套用於 Code 或 Code 以外（清單需至少保留一個一般項目，否則舊版會關閉所有內建工具）；<code>allowedPluginMarketplaces</code> 中自架伺服器與 Anthropic 四個 marketplace 的自動項目改為不鎖 commit SHA、跟隨最新版本；<code>inferenceMaxTokensPerWindow</code> 計算現包含工作期間每次模型呼叫（含 subagent）的全部輸出，長任務會較快觸及上限；組織自有搜尋供應商的網頁搜尋於 Cowork／Chat 中改為不詢問即執行；Code 中 pull request 合併後，Auto-archive 或 Claude 封存 session 時刪除其 worktree 未追蹤檔案的情形變多，如需保留請先 commit 或搬出 worktree。移除：移除 Settings 中的 Cowork 頁面（設定移至 Desktop app）；移除 Quick task 按鈕與其快速鍵。修復：修復 Setup 視窗防火牆允許清單遺漏瀏覽器登入所需主機（如 <code>challenges.cloudflare.com</code>）；修復 Mac／Linux 自動 SSH 重新連線對 jump host 回覆空白答案，可能導致帳號被鎖定；修復封存 Cowork 專案會刪除其名稱、指示、連結與資料夾；修復 AWS profile 需要 assume role 時，在需要 proxy 的網路上 Bedrock 請求失敗。",
+      "categories": [
+        "Archiving/Data Safety",
+        "MCP/Connectors",
+        "Permissions/Security",
+        "Enterprise Config"
+      ]
+    },
     {
       "version": "18.57950.2",
       "date": "2026-12-09",
