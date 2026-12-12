@@ -23,12 +23,12 @@
      =========================== */
 
   const REFRESH_RUN = {
-    ranAt: "2026-12-11 22:10 (Taipei)",
+    ranAt: "2026-12-12 10:06 (Taipei)",
     sources: {
-      cc: { status: "ok" },
-      cd: { status: "ok" },
-      ca: { status: "ok" },
-      ci: { status: "ok" }
+      cc: { status: "transient", detail: "來源快照逾 21.1 小時未更新（Actions 工作流程疑似漏跑一輪），已改以舊快照解析，內容與上一輪一致" },
+      cd: { status: "transient", detail: "來源快照逾 21.1 小時未更新（Actions 工作流程疑似漏跑一輪），已改以舊快照解析，內容與上一輪一致" },
+      ca: { status: "transient", detail: "來源快照逾 21.1 小時未更新（Actions 工作流程疑似漏跑一輪），已改以舊快照解析，內容與上一輪一致" },
+      ci: { status: "transient", detail: "來源快照逾 21.1 小時未更新（Actions 工作流程疑似漏跑一輪），已改以舊快照解析，內容與上一輪一致" }
     }
   };
 
