@@ -1,8 +1,21 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-12 10:06 (Taipei)",
+  "lastRefreshed": "2026-12-12 22:06 (Taipei)",
   "entries": [
+    {
+      "version": "19.9903.1",
+      "date": "2026-12-10",
+      "severity": "high",
+      "notify": true,
+      "title": "Code 對話誤刪修復、Stop 可中止背景 Agent 使用應用程式與 SSH 主機版本需求更新",
+      "summary": "General：修復部分 plugin 的程式在更新時仍在執行，導致 Windows 上 plugin 停留於舊版。Code：變更 SSH 主機所需版本至 Claude Code 2.1.345，自行安裝、自架鏡像或透過啟動器執行者請於電腦更新前升級，否則 SSH session 可能無法連線；變更 Stop 現會一併中止 Code session 中背景 agent 對你應用程式的操作，操作進行中會顯示 Stop 按鈕；修復 Mac 上 <code>com.anthropic.claudecode</code> 設定檔 <code>Settings</code> 底下的 <code>cleanupPeriodDays</code> 再次被 Claude Code 忽略，避免較舊的 Code 對話被永久刪除；修復 Windows 上一次啟動較慢後，接下來每次啟動 session 都會造成應用程式凍結；修復儲存庫的 hook 使用相對路徑時，於子資料夾開啟的 SSH／WSL worktree session 中指令被拒絕執行；修復以 SSH 存取的 Bitbucket 儲存庫中，新建的 worktree 從舊的 commit 開始。",
+      "categories": [
+        "SSH",
+        "Archiving/Data Safety",
+        "UI/UX"
+      ]
+    },
     {
       "version": "19.9903.0",
       "date": "2026-12-10",
