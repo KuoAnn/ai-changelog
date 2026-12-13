@@ -23,12 +23,12 @@
      =========================== */
 
   const REFRESH_RUN = {
-    ranAt: "2026-12-13 10:06 (Taipei)",
+    ranAt: "2026-12-13 22:06 (Taipei)",
     sources: {
-      cc: { status: "transient", detail: "來源快照逾 21 小時未更新（Actions 工作流程可能漏跑一輪），本輪沿用舊快照解析，內容已確認無新版" },
-      cd: { status: "transient", detail: "來源快照逾 21 小時未更新（Actions 工作流程可能漏跑一輪），本輪沿用舊快照解析，內容已確認無新版" },
-      ca: { status: "transient", detail: "來源快照逾 21 小時未更新（Actions 工作流程可能漏跑一輪），本輪沿用舊快照解析，內容已確認無新版" },
-      ci: { status: "transient", detail: "來源快照逾 21 小時未更新（Actions 工作流程可能漏跑一輪），本輪沿用舊快照解析，內容已確認無新版" }
+      cc: { status: "ok" },
+      cd: { status: "ok" },
+      ca: { status: "ok" },
+      ci: { status: "ok" }
     }
   };
 
@@ -318,6 +318,7 @@
   ];
 
   const DATA_CI = [
+    {v:"0.177.4", date:"2026-12-12", cat:"Performance/Bug Fix", title:"CLI 0.177.4：例行維護版本", body:"本版為例行維護版本，官方未提供可驗證的版本重點說明，無新增使用者可見變更。（GitHub Releases API，讀快照）"},
     {v:"0.177.3", date:"2026-12-11", cat:"Models/Inference", title:"CLI 0.177.3：GPT-6.3 Astra 成為預設模型並支援 Bedrock／Vertex AI", body:"新增：<b>GPT-6.3 Astra</b> 成為內建模型目錄中的預設模型，並可於 Amazon Bedrock 與 Google Vertex AI 使用。修復：Bedrock 與 Vertex AI 上隱藏不支援的 Persistent reasoning 選項，Vertex AI 上另隱藏 Fast mode。（GitHub Releases API，讀快照）"},
     {v:"0.177.1", date:"2026-12-11", cat:"Performance/Bug Fix", title:"CLI 0.177.1：例行維護版本", body:"本版為例行維護版本，官方未提供可驗證的版本重點說明，無新增使用者可見變更。（GitHub Releases API，讀快照）"},
     {v:"0.176.1", date:"2026-12-11", cat:"Performance/Bug Fix", title:"CLI 0.176.1：例行維護版本", body:"本版為例行維護版本，官方未提供可驗證的版本重點說明，無新增使用者可見變更。"},
