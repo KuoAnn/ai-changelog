@@ -23,12 +23,12 @@
      =========================== */
 
   const REFRESH_RUN = {
-    ranAt: "2026-12-14 10:06 (Taipei)",
+    ranAt: "2026-12-14 22:06 (Taipei)",
     sources: {
-      cc: { status: "transient", detail: "來源快照逾 22.6 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；解析快照後確認無新版" },
-      cd: { status: "transient", detail: "來源快照逾 22.6 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；解析快照後確認無新版" },
-      ca: { status: "transient", detail: "來源快照逾 22.6 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；解析快照後確認無新版" },
-      ci: { status: "transient", detail: "來源快照逾 22.6 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；解析快照後確認無新版" }
+      cc: { status: "ok" },
+      cd: { status: "ok" },
+      ca: { status: "ok" },
+      ci: { status: "ok" }
     }
   };
 
