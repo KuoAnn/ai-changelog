@@ -23,12 +23,12 @@
      =========================== */
 
   const REFRESH_RUN = {
-    ranAt: "2026-12-15 22:13 (Taipei)",
+    ranAt: "2026-12-16 10:08 (Taipei)",
     sources: {
-      cc: { status: "ok" },
-      cd: { status: "ok" },
-      ca: { status: "ok" },
-      ci: { status: "ok" }
+      cc: { status: "transient", detail: "來源快照逾 17 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；本輪仍以該快照（14/14 來源成功）解析" },
+      cd: { status: "transient", detail: "來源快照逾 17 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；本輪仍以該快照（14/14 來源成功）解析" },
+      ca: { status: "transient", detail: "來源快照逾 17 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；本輪仍以該快照（14/14 來源成功）解析" },
+      ci: { status: "transient", detail: "來源快照逾 17 小時未更新（門檻 16 小時），Actions 工作流程可能漏跑一輪；本輪仍以該快照（14/14 來源成功）解析" }
     }
   };
 
@@ -254,6 +254,7 @@
   ];
 
   const DATA_CA = [
+    {v:"2026-12-14", date:"2026-12-14", cat:"UI/UX", title:"Skydive：以語音或文字操控 Mac 並即時引導 ChatGPT", body:"新增：<b>Skydive</b>（ChatGPT desktop app for Mac）可用語音或文字直接操控你的 Mac，並在 ChatGPT 執行工作時即時引導調整方向。（Codex RSS＋官方 HTML 內容頁，讀快照）"},
     {v:"2026-12-10", date:"2026-12-10", cat:"UI/UX", title:"側欄摺疊整個 Project、Code Review 最近項目與草稿貼上網址轉連結", body:"新增：側欄 <b>Projects</b> 選單可選擇 <b>Collapse all projects</b>，隱藏各 project 下的對話但保留 project 名稱顯示；<b>Code Review</b> 開啟 <b>Sidebar display options</b> 並開啟 <b>Recents</b> 可重新造訪曾開啟過的 pull request；於 pull request 的 diff 選項或 <b>Settings &gt; Code Review</b> 關閉 <b>Collapse test files by default</b>，可不展開逐一 diff 即檢視測試檔案變更；於 ChatGPT 草稿中選取文字後貼上網址，可將選取內容轉為連結。修復：修復 <b>Summary &gt; Activity</b> 中未完成的留言草稿，回到同一 pull request（同帳號）時會重新出現；於應用程式中瀏覽網站時，若該網站回報有未儲存變更，離開頁面前會詢問是否離開；修復 Windows／Linux 使用西里爾字母鍵盤配置時整合終端機的複製貼上快捷鍵失效；steering 訊息傳送失敗或卡住時會重新回到訊息佇列；worktree 簽出可能不完整時 Codex 會提出警告並保留最後一次正常的快照；Windows 上應用程式會等待 Codex 重新啟動後才回報 sandbox 設定完成。（Codex RSS＋官方 HTML 內容頁，讀快照）"},
     {v:"2026-12-08", date:"2026-12-08", cat:"UI/UX", title:"PR 建議取代範圍檢視、SSH 專案下載與受管裝置會話封鎖", body:"本次更新 12 月 8 日於 macOS／Linux 上線，Windows 透過 Microsoft Store 另行推出。新增：pull request 留言中可檢視審查者建議取代或刪除的程式碼行，並可複製建議的取代內容；SSH 專案中的檔案可於 <b>Open</b> 選單選擇 <b>Download a copy</b> 存至電腦的 Downloads 資料夾；自動審查因重複拒絕而結束回合時，Codex 會顯示最後被擋下的動作與原因（若有）並提供後續處理方式；管理員現可於受管裝置封鎖本機 Codex session，亦可單獨停用桌面寵物或僅停用建立新寵物。修復：於 PDF 預覽中使用 <b>Find</b> 搜尋時不影響對話搜尋狀態；快速連按兩次關閉快捷鍵，不會在你關閉瀏覽器分頁後連帶關閉應用程式視窗；確認 <b>Revert</b> 或 <b>Delete</b> 時若切換了簽出目標，應用程式會要求你取消並於新的簽出目標重試。（Codex RSS＋官方 HTML 內容頁，讀快照）"},
     {v:"2026-12-04", date:"2026-12-04", cat:"UI/UX", title:"拼字檢查開關、下載網站許可清單與 Worktree 還原進度顯示", body:"新增：<b>Settings &gt; Appearance &gt; Advanced</b> 新增 <b>Spell check</b> 開關，控制草稿中錯字是否加底線標示；核准瀏覽器下載時可選擇 <b>Allow for this site</b> 允許該網站日後下載，或選擇允許所有網站（需再次確認，已封鎖的網站維持封鎖）。修復：修復 fork 仍引用已封存對話歷史時未說明原因，現會解釋為何原對話暫時無法刪除；回捲終端機查看先前輸出時保留目前捲動位置；還原 worktree 時顯示 Git 簽出檔案的進度；將對話 fork 到新的 worktree 時不再一併複製其中巢狀的 worktree；比較連結的 worktree 與預設分支時，即使本機有同名分支，Review 仍改用遠端分支；修復 Windows 版在以 Windows S 模式建立的設定檔下可能無法啟動。（Codex RSS＋官方 HTML 內容頁，讀快照）"},
@@ -953,7 +954,16 @@
        {h:"設定 / 操作", c:"bash", b:"# ChatGPT 桌面 App\n# 1. Projects → New project → Add local folders（勾選多個 repo：ios-app、bff、design-system）\n# 2. 指定其中一個為 primary folder\n# 3. 完成一輪修改後點選 Review，可跨 repo 檢視 diff"},
        {h:"小技巧", l:["圖片相關產出（icon、illustration）可用新版 Canvas view 逐張加註解，選好版本再一次送出修改","Focused view 適合單張精修，Canvas view 適合多版本並排比較","Chrome 擴充可直接 @mention 開啟中的設計稿分頁，帶文字進側邊聊天核對規格"]}
      ],
-     auto: true}
+     auto: true},
+    {ico:"mic", color:"purple", feat:"Skydive：語音／文字操控 Mac（ChatGPT desktop app for Mac）", ver:"2026-12-14",
+     desc:"ChatGPT desktop app（Mac）新增 Skydive，可用語音或文字直接操控電腦，並在 ChatGPT 執行工作時即時引導調整方向。",
+     scen:"<b>場景：</b>QA 在驗證跨應用操作流程（例如銀行 APP 與內部後台系統切換）時，可用語音口述步驟讓 ChatGPT 代為操作並即時調整，省下反覆手動切換視窗與重述需求的時間。",
+     roles:["qa","pm"],
+     d:[
+       {h:"為什麼有用", p:"過去要讓 ChatGPT 操作電腦，得靠文字逐步下指令、等結果再修正。Skydive 讓你能用語音即時介入、邊看畫面邊調整方向，更接近跟真人口頭溝通的節奏。"},
+       {h:"設定 / 操作", c:"bash", b:"# ChatGPT desktop app（macOS）\n# 開啟 Skydive 後以語音或文字下達操作指令\n# 執行過程中可隨時插話調整方向"},
+       {h:"小技巧", l:["目前僅支援 Mac 版 ChatGPT desktop app", "適合需要邊看畫面邊調整的跨應用操作流程，純文字腳本化任務仍可用一般對話模式"]}
+     ], auto: true}
   ];
 
   const INSP_CI = [
