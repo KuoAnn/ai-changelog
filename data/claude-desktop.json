@@ -1,8 +1,17 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-22 10:10 (Taipei)",
+  "lastRefreshed": "2026-12-22 22:07 (Taipei)",
   "entries": [
+    {
+      "version": "19.39161.7",
+      "date": "2026-12-21",
+      "severity": "high",
+      "notify": true,
+      "title": "支援 Opus 5.6 與 Sonnet 5.6、多供應商模型預設規則調整與權杖過期修復",
+      "summary": "General：新增支援 <b>Claude Opus 5.6</b> 與 <b>Claude Sonnet 5.6</b>；第三方部署下 Claude Sonnet 5.6 在此版本運作最佳，建議在開放使用者選用前先行更新。Code：變更 SSH host 所需版本為 Claude Code 2.1.354（SSH helper 與 19.39161.1 相同），自行在 SSH host 安裝或自架鏡像者，須在電腦更新前先部署此版本，否則該些 host 上的 session 可能無法啟動。3P：變更多個供應商與 gateway 上 <code>opus</code>、<code>sonnet</code> 別名的意涵為 Opus 5.6 與 Sonnet 5.6；Amazon Bedrock 於歐洲、日本、澳洲（AWS 僅提供 <code>global.</code> 版本）與 Bedrock Mantle 尚未取得新模型前維持舊版，可於 <code>inferenceModels</code> 項目設定 <code>anthropicFamilyTier</code> 選擇版本（僅列出舊版的清單不受影響）；未設定 <code>inferenceModels</code> 且以 AWS 登入的美國地區新 Amazon Bedrock session 改為預設啟動 Opus 5.6，如需自選請於 <code>inferenceModels</code> 列出；未設定 <code>inferenceModels</code> 且供應商未提供模型清單時（如 Vertex AI、Bedrock Mantle、Foundry 與部分登入方式），新 session 依目前 <code>opus</code>／<code>sonnet</code>（Foundry 為 <code>sonnet</code>）所指版本啟動，如需保留舊版請於 <code>inferenceModels</code> 列出；未設定 <code>inferenceModels</code> 且 AWS 回傳模型清單時，新 Amazon Bedrock session 改為優先啟動具地區設定檔（如 <code>eu.</code>）的現行模型而非僅有 <code>global.</code> 者，如需優先啟動 <code>global.</code> 版本請將其列在 <code>inferenceModels</code> 首位；修復 Foundry、Vertex AI 與 Google Cloud 上 Claude Models（Anthropic managed）的長回覆於供應商仍在處理時逾 5 分鐘遭截斷；修復供應商登入權杖過期時切換模型失敗、以及 Auto mode 誤擋指令的問題，現會先嘗試更新權杖。（Cowork changelog Markdown，讀快照）",
+      "categories": ["Models", "SSH", "Reliability"]
+    },
     {
       "version": "19.39161.4",
       "date": "2026-12-18",
