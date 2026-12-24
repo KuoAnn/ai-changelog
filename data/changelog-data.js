@@ -23,7 +23,7 @@
      =========================== */
 
   const REFRESH_RUN = {
-    ranAt: "2026-12-24 10:06 (Taipei)",
+    ranAt: "2026-12-24 22:05 (Taipei)",
     sources: {
       cc: { status: "ok" },
       cd: { status: "ok" },
@@ -37,6 +37,7 @@
      =========================== */
 
   const DATA_CC = [
+    {v:"2.1.358", date:"2026-12-24", cat:"Permissions/Security", body:"改善：Windows 上 <b>Auto Mode</b> 現會檢查 Git Bash 中目標未完整寫出的 <code>rm</code> 指令（例如 <code>cd out &amp;&amp; rm -rf *</code>），自動判斷是否安全並核准，而不再一律詢問或拒絕。（GitHub Releases API，讀快照）"},
     {v:"2.1.357", date:"2026-12-23", cat:"Performance/Bug Fix", body:"本版為例行維護版本，官方僅標示臭蟲修復與穩定性改善，未提供可驗證的詳細變更清單。（GitHub Releases API，讀快照）"},
     {v:"2.1.356", date:"2026-12-22", cat:"Performance/Bug Fix", body:"本版為例行維護版本，官方僅標示臭蟲修復與穩定性改善，未提供可驗證的詳細變更清單。（GitHub Releases API＋官方 changelog.md 交叉確認，讀快照）"},
     {v:"2.1.355", date:"2026-12-22", cat:"Performance/Bug Fix", body:"本版為例行維護版本，官方僅標示臭蟲修復與穩定性改善，未提供可驗證的詳細變更清單。（GitHub Releases API，讀快照）"},
