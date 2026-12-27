@@ -23,7 +23,7 @@
      =========================== */
 
   const REFRESH_RUN = {
-    ranAt: "2026-12-27 10:07 (Taipei)",
+    ranAt: "2026-12-27 22:05 (Taipei)",
     sources: {
       cc: { status: "ok" },
       cd: { status: "ok" },
