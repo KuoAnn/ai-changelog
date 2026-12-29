@@ -1,8 +1,32 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-28 22:06 (Taipei)",
+  "lastRefreshed": "2026-12-29 10:10 (Taipei)",
   "entries": [
+    {
+      "version": "20.3155.2",
+      "date": "2026-12-28",
+      "severity": "low",
+      "notify": false,
+      "title": "建置更新，沿用 20.3155.1 說明",
+      "summary": "本版（Bundled Claude Code 2.1.358）官方僅註明為 20.3155.1 的後續建置，說明與 20.3155.1 相同，未提供任何獨立的使用者可見變更。（Cowork changelog Markdown，讀快照）",
+      "categories": [
+        "Maintenance"
+      ]
+    },
+    {
+      "version": "20.3155.1",
+      "date": "2026-12-24",
+      "severity": "high",
+      "notify": true,
+      "title": "Skip Approvals 風險開關、唯讀 Connector 工具免詢問執行與本機 Code Session 設計稿／投影片支援",
+      "summary": "General：修復 Ubuntu 26.04 部分電腦開啟確認框或提示時當機；移除獨立 <b>Claude Design</b> 視窗，改由主視窗或瀏覽器開啟其 Design 頁面；修復任務中夾帶圖片的訊息於 Claude 讀取前結束應用程式會遺失，現改為保留於任務中並可 Retry；修復內建瀏覽器頁面嘗試開啟其他應用程式時 Claude Desktop 當機，並修復忙碌電腦上多分頁開啟時造成的凍結；修復內建瀏覽器點擊有時按到錯誤按鈕或選項，以及 Windows／Linux 上多分頁同時作業時截圖逾時；修復關閉分頁時一併遺失該分頁所開啟分頁中已輸入的文字；修復 macOS 上 @ 選單列出視窗、無選取文字框時點按 Touch Bar emoji 按鈕，以及任務記憶體耗盡時當機；修復 Windows 記憶體將盡時更多回覆中斷與當機情形；修復部分桌面擴充功能於一般對話正常但在任務與 Code session 逾時；修復任務建立的檔案因備份軟體或防毒掃描占用而未能存入 Downloads。Code：變更 SSH host 所需版本為 <code>Claude Code 2.1.358</code>（SSH helper 與 19.39161.1 相同），自架或自行安裝 SSH host 者須在電腦更新前部署此版本，否則該些 host 上的 session 可能無法啟動；修復剛重連 session 或伺服器即將重啟時傳送至 SSH session 的訊息遺失；修復封存 Code session 時「Archive session」漏列剛編輯過的檔案，以及 Undo 後 <code>.env</code> 等忽略檔案自 worktree 消失；修復 <code>WorktreeRemove</code> hook 於封存或刪除本機 session 時一併刪除 worktree 忽略資料夾內尚未推送的 Git 儲存庫，現改為保留該資料夾、略過此 hook 並告知使用者；修復離開終端機後 Windows 上 Code 分頁偶爾凍結；修復 SSH session 於結束應用程式後很快重啟時無法重新開啟，以及位於跳板機之後的 session 在跳板機恢復連線後仍顯示斷線。3P：新增 <code>artifactsDeviceAccessEnabled</code>（預設關閉），開啟後即時 artifact 可向每位使用者要求相機或麥克風權限，並可儲存擷取內容或送交 Claude（Windows 上相機須等應用程式重啟後才可用）；新增 <code>skipApprovalsEnabled</code>（預設關閉），開啟後使用者可為任務選擇「Skip all approvals」，Claude 將在未詢問下使用工具、編輯檔案與擷取網頁，可能使組織資料曝險，已設為封鎖或 <code>ask</code> 的工具不受影響；新增電腦首次開啟 Claude 時詢問使用者的工作類型，若已設定 connector、plugin 或 marketplace，會以引導式設定作為其第一個任務執行（將耗用你的模型供應商 token，無開關可關閉）；新增 Setup 視窗提醒檢查自有 Google OAuth client 是否標示為 AI agent 用途，Google 現會拒絕未標示的 client，需於 Google Cloud console 自行標記；新增設定 <code>otlpEndpoint</code> 時 Claude 分頁回覆下方顯示 Good／Bad response 評分與留言欄，評分與輸入內容一併送往你的收集端（依 <code>otlpContentCapture</code> 設定），設 <code>otlpDesktopLogLevel</code> 為 <code>off</code> 可移除按鈕並停止該應用程式事件匯出；新增一般對話（含既有對話，不含 Claude for Government）記憶功能，使用者可於 Settings 或新對話的 + 選單關閉，管理員可用 Setup 中的 Memory 開關、或將 <code>mcp__memory</code> 加入 <code>disabledBuiltinTools</code> 全面關閉（不含 Code 的記憶）；新增 <code>allowedPluginMarketplaces</code> 項目設定 <code>installationPreference</code> 為 <code>by_plugin</code> 時，可對個別外掛設定 <code>available</code>、<code>auto_install</code>、<code>required</code> 或 <code>not_available</code>，須先更新所有裝置，舊版與終端機 Claude Code 會忽略此項設定；新增本機 Code session 的 <code>/design</code> 與 <code>/slides</code>（投影片與設計稿），須開啟 <code>artifactsEnabled</code> 並搭配 <code>artifactsDesignEnabled</code> 或 <code>artifactsSlidesEnabled</code>，Claude 儲存前會先詢問，同一 session 中對已儲存檔案的小幅修改則不需再次核准；新增多數無法執行 Claude 虛擬機器的電腦改以無 shell 的任務執行，排程任務現也改在此執行，<code>taskSessionRetentionDays</code>（舊名 <code>coworkSessionRetentionDays</code>）取代 <code>chatSessionRetentionDays</code> 刪除這類對話；新增 <code>allowedEgressHosts</code> 可用 <code>{\"host\":\"*\",\"tools\":[\"WebFetch\"]}</code> 放行一般對話與任務開啟公開網頁、<code>{\"host\":\"$packageManagers\",\"surfaces\":[\"claude\",\"code\"]}</code> 放行指令連往 GitHub、npm 等套件來源，未列出純網域項目時 <code>\"none.invalid\"</code> 可讓其餘維持封鎖，須先更新所有裝置；新增投影片等 artifact 可直接嵌入並播放 YouTube、Vimeo、Loom 與 Google Drive 影片，設 <code>artifactsEmbeddedVideosEnabled</code> 為 <code>false</code> 可關閉（HIPAA、<code>disableNonessentialServices</code> 與 Claude for Government 下預設關閉）；變更 <code>disabledBuiltinTools</code> 新增 <code>mcp__session_info__conversation_search</code> 一項即可阻擋 Claude 搜尋、列出與讀取使用者其他對話與任務（project 主對話仍可讀取自身討論串），須先更新所有裝置才能移除其餘 <code>mcp__session_info</code> 項目；變更 SSH host 版本落後的容許期至明年一月，過渡期間自架啟動器可用 <code>Claude Code 2.1.345</code>（含 <code>sshHostProgramsPreinstalled</code> 資料夾者可用 <code>2.1.347</code>），自管鏡像則須更新至 <code>2.1.358</code>；變更 SSH 與 WSL 上新 Code session 改為使用者在受信任資料夾輸入時即可啟動，因此 hook 與 MCP 伺服器可能提早於尚未送出任何訊息前執行，並取得你的供應商憑證；變更 Microsoft 365 與 Slack、Linear 等已知 connector 的唯讀工具，於一般對話與任務中改為免詢問直接執行，如需改回詢問可於 <code>toolPolicy</code> 將個別工具設為 <code>ask</code>，或設 <code>mcpPersistentAlwaysAllowEnabled: false</code> 套用全部工具（但會一併清除已儲存的核准）；變更 <code>skillScanningEnabled</code> 掃描後，允許使用者儲存含 Office 檔案、多數種類程式與多數非 .zip 封存檔的 skill，通過掃描者會於介面顯示提醒；變更開啟 <code>builtinBrowserEnabled</code> 的任務中，連接器無法完成的步驟改由 Opus、Sonnet 與 Haiku 5.5（含）以上於內建瀏覽器中於該應用自身網站代為執行，可用 <code>builtinBrowserBlockedDomains</code> 排除特定站點；變更 <code>builtinBrowserDefaultDomainPolicy</code> 設為 <code>block</code> 時，已放行頁面現可載入其他站點的指令碼與圖片並向其送出資料，如需限制請將你允許的主機連同允許站點一併列入 <code>allowedEgressHosts</code>（Claude 的指令執行同樣可連至這些主機）；變更 Claude 繪製的圖表與圖示可依 <code>allowedEgressHosts</code> 設定自 cdnjs、jsDelivr、unpkg、esm.sh 與 Google Fonts 載入函式庫、地圖與字型；變更任務的 OpenTelemetry 資料，改為同一電腦上所有任務共用單一 <code>user.id</code>，可能使使用者計數下降；改善 Windows 上 Code 分頁的 Auto mode 安全檢查，現可判斷未完整寫出刪除範圍的 Git Bash 指令（如 <code>cd out &amp;&amp; rm -rf *</code>）並自動核准，仍受既有 deny／ask 規則約束；修復網路中斷後 Claude 需等待應用程式重啟才能更新登入；修復連接器動作（如建立 ticket）因伺服器回應緩慢被誤判逾時而重複執行；修復連接器登入更新被誤判拒絕後持續顯示登出，現 Claude 會於 15 分鐘後自動重試，使用者亦可自行重新登入；修復部分連接器的互動式表單維持空白或無法取得自身伺服器資料，任務中呼叫經核准後現會立即顯示該表單，讓需等待使用者作答的表單可正常使用；修復任務中送出檔案或留言時遺失先前已在 Claude 問題卡上選取的答案，以及以 Retry 或 Edit 修改稍後訊息時遺失被 Send now 或 Stop 截斷的較早訊息。（本次說明亦涵蓋同日稍早發佈的 20.3155.0；Cowork changelog Markdown，讀快照）",
+      "categories": [
+        "Permissions/Security",
+        "Artifacts",
+        "MCP/Connectors"
+      ]
+    },
     {
       "version": "19.56994.1",
       "date": "2026-12-22",
