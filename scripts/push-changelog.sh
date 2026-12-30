@@ -44,7 +44,7 @@ git commit -m "chore(auto): 自動更新 changelog ($TAIPEI Taipei)
 $MSG
 
 Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01Gz23JfN3Z6bbWP5hfZpemK"
+Claude-Session: https://claude.ai/code/session_01Gz23JfAq7zis68H5uXQd9N"
 
 # Push current HEAD straight to main, regardless of the local branch name.
 git push origin HEAD:main

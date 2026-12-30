@@ -1,8 +1,32 @@
 {
   "product": "Claude Desktop",
   "canonicalSource": "https://claude.com/docs/cowork/changelog",
-  "lastRefreshed": "2026-12-30 10:06 (Taipei)",
+  "lastRefreshed": "2026-12-30 22:11 (Taipei)",
   "entries": [
+    {
+      "version": "20.10192.1",
+      "date": "2026-12-29",
+      "severity": "low",
+      "notify": false,
+      "title": "建置更新，沿用 20.10192.0 說明",
+      "summary": "本版（Bundled Claude Code 2.1.358）官方僅註明為 20.10192.0 的後續建置，說明與 20.10192.0 相同，未提供任何獨立的使用者可見變更。（Cowork changelog Markdown，讀快照）",
+      "categories": [
+        "Maintenance"
+      ]
+    },
+    {
+      "version": "20.10192.0",
+      "date": "2026-12-29",
+      "severity": "high",
+      "notify": true,
+      "title": "內建瀏覽器登入碼代填、deniedModels 封鎖模型、OAuth 免 Connect 登入與 Code Fast Mode",
+      "summary": "General：修復 Windows 上 Claude 安裝於第二顆磁碟的部分電腦，每次啟動都會遺失未送出草稿與部分設定；修復任務中 Claude 工作區記憶體耗盡導致多個指令失敗；改善從 Word、Excel、PowerPoint 與網頁貼上內容，<code>μ</code> 等符號現多數情況下能正確保留（部分貼上仍可能被改變，例如 25 μg 變成 25 mg，請留意單位與劑量）；修復任務中編輯或重送訊息，多數情況下會一併遺失你剛送出的前後一則訊息；修復在電腦上封存任務再取回時，等待 Claude 回覆的訊息多數情況下會遺失，現會顯示「Failed to send」並可 Retry；改善電腦上任務發生錯誤或當機後的 Try again，Claude 現會被告知不要重複先前已完成的部分（例如已送出的訊息）；修復電腦上任務的資料夾在磁碟未連接時啟動 Claude Desktop 會永久遺失，已遺失者需重新加入資料夾；修復排程任務在執行當下儲存新時間會被忽略，以及僅編輯名稱、時間或模型時 Claude 變更的指示也一併遺失；改善內建瀏覽器當機頁面，更多分頁現會顯示當機訊息而非維持空白，Reload 後可恢復多數表單中已輸入的內容；改善任務中逾時的指令，Claude 現可看到逾時前已印出的內容。Code：修復 Windows 上 Claude 停止 shell 指令時應用程式有時會一併關閉；修復 Windows 上 Claude 開啟含未儲存內容的視窗程式（例如記事本）時，在 Windows 重新啟動、關機或登出時會未經詢問直接關閉；修復內建瀏覽器中 Claude 於下一頁載入時繼續操作，導致表單被送出兩次；修復連線中斷後，若你在 Claude 執行中曾送出訊息，Claude 不會自行重試連線。3P：新增 <code>builtinBrowserSignInCodesEnabled</code>（預設關閉，未列於 Enterprise Admin Console），開啟後 Claude 可在已連結的應用程式（如電子郵件）中尋找一次性登入碼並於內建瀏覽器中提供，每組碼仍需使用者核准，碼會留在對話與其紀錄中；新增 <code>deniedModels</code>，可關閉 Claude Desktop 中個別模型或整個模型家族（如 <code>opus</code>），即使模型清單中仍列出，不涵蓋 Microsoft 365 外掛或終端機中的 Claude Code；新增 <code>incognitoChatsEnabled</code>（預設關閉），開啟後使用者可開啟不進入歷史紀錄、記憶、搜尋與你 telemetry 的對話，電腦端 Claude 會在結束或當機後下次啟動時刪除，但你的模型供應商仍會收到送出內容；新增 <code>locationMetadataEnabled</code>，設為 <code>false</code> 時 Claude 不會被告知使用者時區，否則使用者可於 Settings > Privacy 自行關閉，電腦上的 session 中 Claude 仍可讀取電腦時鐘；新增 <code>rateChatsEnabled</code>，設為 <code>false</code> 可移除回覆下方的 Good response／Bad response 按鈕，你的 telemetry collector 仍會收到其餘事件；新增 <code>managedProjects</code>，預先建好附指示的專案，每位使用者各得一份副本，之後的修改只會套用到使用者尚未變更過的副本；新增 Interactive content（<code>mcpAppWidgetsEnabled</code>，預設關閉），開啟後 Claude 可用圖表、測驗等卡片回答，網頁搜尋若使用 Brave 還可附圖片（需放行 <code>imgs.search.brave.com</code>），OpenTelemetry 不會記錄卡片內容，connector 的 widget 不受此設定影響；新增 Code 分頁的 fast mode，相同模型品質下更快輸出、價格較高，要提供此選項需在 <code>inferenceModels</code> 對供應商已支援的模型設定 <code>supportsFastMode</code>（Claude API、gateway，部分模型與地區亦可用 Vertex AI）；新增兩種免按 Connect 即可登入遠端 <code>managedMcpServers</code> connector 的方式，<code>oauth.autoConnect</code>（依 Windows 登入）與 <code>oauth.enterpriseManaged</code>（依你的身分提供者，如 Okta），設定缺少所需欄位時該 connector 不會載入；新增以舊版 Windows 安裝程式（.exe）安裝 Claude Desktop 時可使用無 shell 的任務，此處新對話現為任務，將由 <code>taskSessionRetentionDays</code> 而非 <code>chatSessionRetentionDays</code> 刪除；新增電腦上 Code session（含關閉任務功能時）支援 live artifacts，Claude 可在其中尋找、修改與建立網頁，設 <code>liveArtifactsEnabled</code> 為 <code>false</code> 可關閉；新增達到 token 限額時自動接續，被限額中止的 Code session 會在限額重置後（24 小時內）自行接續，於 Claude Code 受管設定中將 <code>autoContinueAtUsageLimit</code> 設為 <code>false</code> 可改為僅由使用者手動開啟；新增 Claude 主動提議將常重複的步驟做成 skill（除非 <code>skillCreationEnabled</code> 為 <code>false</code>），Claude 建議外掛時其回覆現會等候最多十分鐘供 Add 或 Not now，之後才能使用你新增外掛的 skill；變更 Setup 中「Trust bootstrap-delivered settings」為選單，Not set、Trust 或 Ask each user，要讓使用者被詢問請選 Ask each user 並重新匯出設定檔；變更 Setup 與 admin console 中的 <code>allowedWorkspaceFolders</code> 與 <code>allowedPluginMcpServers</code>，移除最後一筆後清單現為全部不允許，要允許全部請選 Not set；變更由 Enterprise Admin Console 管理 Claude Desktop 時的 Skip all approvals，任務中現也涵蓋 Claude in Chrome，<code>autoModeEnabled</code> 為 <code>true</code> 且模型支援 Auto mode 時 Claude 不再詢問多數網站；變更電腦上 Code session 的內建瀏覽器，結束 Claude 後仍保持網站登入狀態並與任務共用這些登入，要停用請將 Keep cookies 設為 Until quit（HIPAA-ready 組織仍預設如此）；變更 SSH 上 Code session 的「Always allow」，對 <code>managedMcpServers</code> 的工具核准現可延續到該主機之後的 session，設 <code>mcpPersistentAlwaysAllowEnabled</code> 為 <code>false</code> 可避免此行為；變更網頁搜尋結果與來源會顯示各站台圖示（由 Google 依主網域提供），<code>disableNonessentialServices</code> 可一併關閉圖示、connector widget 與其他服務；變更安全掃描（<code>skillScanningEnabled</code>）現涵蓋使用者上傳的外掛，含編譯過的 Python 或 Node 函式庫的 skill 現可儲存但會顯示警示，多數 Office 檔案與資料庫不再顯示警示；變更 <code>Remove-ClaudeUserData.ps1</code>（供歸還 Windows 裝置使用的腳本），現也會刪除先前移除舊版 .exe 安裝留下的第三方資料以及 Claude Setup 暫存的資料，須取得新版腳本並在曾有舊安裝的裝置上重新執行；變更 <code>mcpFileUploadsEnabled</code> 為 <code>true</code> 時 Claude 現也可將檔案附加到 Gmail 郵件並儲存至 Google Drive，自行架設 Microsoft 365 connector 時亦可儲存至 OneDrive 與 SharePoint；修復外掛以 MCP bundle（<code>.mcpb</code> 或 <code>.dxt</code>）封裝的工具無法送達 Claude，設 <code>isLocalDevMcpEnabled</code> 為 <code>false</code> 可一併關閉（含其他本機伺服器），電腦端任務只需將 <code>isDesktopExtensionEnabled</code> 明確設為 <code>false</code> 即可；修復 <code>otlpResourceAttributes</code> 的值為未加引號的數字、<code>true</code> 或 <code>false</code> 時遭忽略（現會被納入，請檢查既有設定值），另修復以 <code>/v1/logs</code> 結尾的 <code>otlpEndpoint</code> 會把 session telemetry 送到錯誤位址；修復聊天保留期限到期時仍在使用中的 artifact 會隨對話一併被刪除，現改為保留至無人變更或開啟超過該期限為止；修復使用者達到 token 限額時任務中等待回覆的訊息遺失，現會顯示為未送出並可 Retry，任務中未送出的訊息現最多保留 37 天（原為 7 天），部分情況下即使任務已刪除仍會保留；修復 Linux 上系統 keyring 遺失或鎖定時 Claude 與 connector 的登入被拒絕，現改為持續登入直到結束 Claude；修復移除 marketplace 中另一個外掛後，你對該 marketplace 外掛資料夾所做的變更會在下次啟動時遺失（marketplace 更新仍會覆蓋這些變更，請自行備份）；修復「Merge into existing」會刪除匯入專案的指示，現改為保留於專案中供你檢視，另修復匯入時會改變指示中的字元（例如 10⁶ 變成 106），請檢查先前匯入的專案指示；修復投影片在含大型圖片的頁面長時間輸入後會關閉，以及 Design 中部分繪圖在 Claude 編輯後遺失；改善 Recents 中的「Select all」，搜尋後現會排除更多僅部分符合的對話（仍可能包含少數，例如搜尋「§ 6」或「5 %」時，刪除前請先檢查清單）；修復排程任務在電腦剛喚醒、組織登入伺服器尚未可連線前到期時會被跳過。（Cowork changelog Markdown，讀快照）",
+      "categories": [
+        "Permissions/Security",
+        "MCP/Connectors",
+        "Models"
+      ]
+    },
     {
       "version": "20.3155.2",
       "date": "2026-12-28",
