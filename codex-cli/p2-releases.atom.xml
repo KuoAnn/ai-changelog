@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/openai/codex/releases</id>
+  <link type="text/html" rel="alternate" href="https://github.com/openai/codex/releases"/>
+  <link type="application/atom+xml" rel="self" href="https://github.com/openai/codex/releases.atom"/>
+  <title>Release notes from codex</title>
+  <updated>2026-12-28T16:25:53Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.34</id>
+    <updated>2026-12-28T18:03:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34"/>
+    <title>0.181.0-alpha.34</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.34&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.33</id>
+    <updated>2026-12-28T07:01:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33"/>
+    <title>0.181.0-alpha.33</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.33&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32</id>
+    <updated>2026-12-27T20:29:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32"/>
+    <title>0.181.0-alpha.32</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.32&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.31</id>
+    <updated>2026-12-27T18:48:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31"/>
+    <title>0.181.0-alpha.31</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.31&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.30</id>
+    <updated>2026-12-27T14:23:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30"/>
+    <title>0.181.0-alpha.30</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.30&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.29</id>
+    <updated>2026-12-27T10:03:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29"/>
+    <title>0.181.0-alpha.29</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.29&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.28</id>
+    <updated>2026-12-27T08:26:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28"/>
+    <title>0.181.0-alpha.28</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.28&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.27</id>
+    <updated>2026-12-27T06:40:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27"/>
+    <title>0.181.0-alpha.27</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.27&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.26</id>
+    <updated>2026-12-27T04:57:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26"/>
+    <title>0.181.0-alpha.26</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.26&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.25</id>
+    <updated>2026-12-27T03:01:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25"/>
+    <title>0.181.0-alpha.25</title>
+    <content type="html">&lt;p&gt;Release 0.181.0-alpha.25&lt;/p&gt;</content>
+    <author>
+      <name>github-actions[bot]</name>
+    </author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/in/15368?s=60&amp;v=4"/>
+  </entry>
+</feed>
